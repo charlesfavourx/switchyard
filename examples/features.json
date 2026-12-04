@@ -1,0 +1,18 @@
+{
+  "salt": "switchyard-demo-v1",
+  "flags": {
+    "workspace-v2": {
+      "enabled": true,
+      "variants": {"classic": false, "enabled": true},
+      "default": "classic",
+      "rules": [{"id": "paid-accounts", "when": [{"attribute": "plan", "op": "in", "value": ["pro", "team"]}], "variant": "enabled"}]
+    },
+    "smart-search": {
+      "enabled": true,
+      "variants": {"control": {"engine": "classic"}, "candidate": {"engine": "semantic", "timeout_ms": 150}},
+      "default": "control",
+      "requires": {"workspace-v2": "enabled"},
+      "rules": [{"id": "eu-cohort", "when": [{"attribute": "region", "op": "eq", "value": "eu"}], "rollout": 5000, "variant": "candidate"}]
+    }
+  }
+}

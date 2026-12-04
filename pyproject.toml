@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "switchyard-local-flags"
+version = "0.1.0"
+description = "Explainable feature flags with deterministic cohorts and atomic snapshots"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.scripts]
+switchyard = "switchyard.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["switchyard*"]
